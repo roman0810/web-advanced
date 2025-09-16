@@ -1,0 +1,76 @@
+:root {
+	--color1: #05b1b1;
+	--color2: #52339a;
+}
+section {
+	padding: 50px 0;
+}
+header {
+	padding: 10px 0;
+}
+header, footer {
+	background: var(--color1);
+	background: -moz-linear-gradient(left, var(--color1) 0%, var(--color2) 100%);
+	background: -webkit-linear-gradient(left,  var(--color1) 0%,var(--color2) 100%);
+	background: linear-gradient(to right,  var(--color1) 0%,var(--color2) 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=var(--color1), endColorstr=var(--color2),GradientType=1 );
+
+}
+.text-left {
+	padding: 0px 70px;
+}
+
+.about {
+	background-color: #dcdcdc;
+}
+.about i{
+	font-size: 20px;
+	color: var(--color2)
+}
+.my_circle {
+	margin: 0 auto 15px;
+	width: 70px;
+	height: 70px;
+	border: 3px solid var(--color2);
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.line {
+	width: 100px;
+	height: 3px;
+	background-color: var(--color1);
+	margin: 15px auto 30px;
+}
+.forwhom h5{
+	padding: 50px;
+	border: 3px solid var(--color1);
+
+}
+.author {
+	background-color: #dcdcdc;
+	padding-bottom: 0;
+}
+.my_img {
+	max-width: 260px;
+}
+ul{
+	list-style-type: circle;
+	margin-bottom: 40px;
+}
+li{
+  margin: 10px 0; /*расстояние между пунктами по высоте*/
+}
+.steps {
+
+}
+footer {
+	padding: 30px 0;
+}
+.color1 {
+	color: var(--color1)
+}
+.color2 {
+	color: var(--color2)
+}

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn
+# import uvicorn
 
 # класс приложения
 class DataService:
@@ -51,5 +51,5 @@ async def get_status():
     return status
 
 # Запуск сервера с явным указанием хоста и порта
-if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8001)
+# if __name__ == "__main__":
+#     uvicorn.run(app, host="127.0.0.1", port=8001)

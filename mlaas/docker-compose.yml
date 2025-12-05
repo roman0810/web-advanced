@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: mlaas-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - mlaas-network
+
+  api:
+    build:
+      context: .
+      dockerfile: api_service/Dockerfile
+    container_name: mlaas-api
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - BATCH_SIZE=4
+      - MAX_DEADLINE_SECONDS=300
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - mlaas-network
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: worker_service/Dockerfile
+    # container_name: mlaas-worker
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - BATCH_SIZE=4
+      - WORKER_POLL_INTERVAL=0.1
+      - MODEL_PATH=/app/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+      - MODEL_N_CTX=512
+      - MODEL_N_BATCH=512
+      - MODEL_N_GPU_LAYERS=0
+    volumes:
+      - ./models:/app/models:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - mlaas-network
+    restart: unless-stopped
+    deploy:
+      replicas: 5
+      resources:
+        limits:
+          memory: 4G
+
+volumes:
+  redis_data:
+
+networks:
+  mlaas-network:
+    driver: bridge
